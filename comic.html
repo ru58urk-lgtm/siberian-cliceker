@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Кликер — Комикс</title>
+  <style>
+    :root {
+      --bg: #121212;
+      --panel: #1e1e1e;
+      --panel-alt: #2a2a2a;
+      --panel-hover: #3a3a3a;
+      --border: #444;
+      --border-soft: #333;
+      --text: #e0e0e0;
+      --text-dim: #b0b0b0;
+      --text-muted: #a8a8a8;
+      --accent: #ffd54f;
+      --success-bg: #2e5c2e;
+      --success-border: #4caf50;
+      --success-text: #e0ffe0;
+      --link-green: #7ee87e;
+      --link-red: #ff5252;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+    body {
+      font-family: sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      min-height: 100%;
+    }
+    #comicWrap {
+      width: 100%;
+      max-width: 760px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+      padding: 28px 28px 22px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    #frameNumber {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: #252525;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3px 8px;
+      z-index: 3;
+    }
+    .frame {
+      display: none;
+      animation: frameIn 0.5s ease-out;
+    }
+    .frame.active { display: block; }
+    @keyframes frameIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .frameTitle {
+      font-size: 26px;
+      font-weight: bold;
+      color: var(--accent);
+      margin: 6px 0 14px 0;
+      text-align: left;
+      line-height: 1.25;
+    }
+    .frameText {
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--text);
+      text-align: left;
+      margin-bottom: 18px;
+    }
+    .frameText p { margin: 0 0 10px 0; }
+    .frameIllustration {
+      height: 160px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 20% 30%, #2a2a2a 0%, #1a1a1a 60%),
+        linear-gradient(180deg, #1c1c1c 0%, #121212 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .frameIllustration::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(255,213,79,0.08) 0%, transparent 40%),
+        radial-gradient(circle at 15% 85%, rgba(76,175,80,0.08) 0%, transparent 40%);
+      pointer-events: none;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      margin-top: 8px;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 16px;
+    }
+    .controls button,
+    .controls a {
+      font-size: 16px;
+      padding: 10px 20px;
+      cursor: pointer;
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-decoration: none;
+      display: inline-block;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+    .controls button:hover:not(:disabled),
+    .controls a:hover {
+      background: var(--panel-hover);
+    }
+    .controls button:disabled {
+      cursor: not-allowed;
+      opacity: 0.4;
+    }
+    .controls .primary {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: bold;
+    }
+    .controls .primary:hover {
+      background: #3a6e3a;
+    }
+    .progressDots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+    .progressDots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #333;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+    .progressDots span.active {
+      background: var(--accent);
+      transform: scale(1.25);
+    }
+    .skipLink {
+      display: block;
+      text-align: center;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .skipLink:hover { color: var(--text); }
+    @media (max-width: 560px) {
+      #comicWrap { padding: 20px 16px 16px 16px; }
+      .frameTitle { font-size: 21px; }
+      .frameText { font-size: 15px; }
+      .frameIllustration { height: 120px; font-size: 44px; }
+      .controls button, .controls a { font-size: 14px; padding: 8px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="comicWrap">
+    <div id="frameNumber">Кадр 1 / 6</div>
+
+     <div class="frame active" data-frame="0">
+      <div class="frameTitle">Кадр 1. Дорога в никуда</div>
+      <div class="frameIllustration">🚗</div>
+      <div class="frameText">
+        <p>Поезд остановился на маленькой станции, где даже фонари, кажется, забыли включить.</p>
+        <p>Ты приехал в маленький городок Морозовск — с последним чемоданом и последними деньгами, чтобы начать всё заново.</p>
+      </div>
+    </div>
+
+     <div class="frame" data-frame="1">
+      <div class="frameTitle">Кадр 2. Городок, которого нет</div>
+      <div class="frameIllustration">🗺️</div>
+      <div class="frameText">
+        <p>На картах его нет. Он появился сам по себе.</p>
+        <p>Никто не знает, что в нём происходит. Ты приехал — и всё началось.</p>
+      </div>
+    </div>
+
+    <div class="frame" data-frame="1">
+      <div class="frameTitle">Кадр 3. Последние деньги</div>
+      <div class="frameIllustration">💸</div>
+      <div class="frameText">
+        <p>Он снял маленькую комнату, купил чай, хлеб и блокнот для идей.</p>
+        <p>Деньги таяли на глазах. На столе осталась одна монета — и странная мысль, что этот городок может дать шанс.</p>
+      </div>
+    </div>
+
+    <div class="frame" data-frame="2">
+      <div class="frameTitle">Кадр 4. Загадочная кнопка</div>
+      <div class="frameIllustration">🔘</div>
+      <div class="frameText">
+        <p>В углу комнаты, на старом столе, он заметил её — большую круглую кнопку без подписей.</p>
+        <p>От неё исходило слабое свечение. Предприниматель подошёл и не удержался — нажал.</p>
+      </div>
+    </div>
+
+    <div class="frame" data-frame="3">
+      <div class="frameTitle">Кадр 5. Первый рубль</div>
+      <div class="frameIllustration">🪙</div>
+      <div class="frameText">
+        <p>На столе звякнула монета. Ровно один рубль.</p>
+        <p>Он нажал ещё раз — ещё один рубль. И ещё. И ещё.</p>
+        <p>Сначала он смеялся. Потом перестал. Потом начал кликать быстрее.</p>
+      </div>
+    </div>
+
+    <div class="frame" data-frame="4">
+      <div class="frameTitle">Кадр 6. Всё только начинается</div>
+      <div class="frameIllustration">⚡</div>
+      <div class="frameText">
+        <p>Рубли множились. Появились первые апгрейды, шахтёры, биржа, космическая пыль.</p>
+        <p>Но это уже совсем другая история…</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="prevBtn" disabled>← Назад</button>
+      <span id="finishWrap" style="display:none;">
+        <a href="game.html" class="primary" id="startGameBtn">Начать игру →</a>
+      </span>
+      <button id="nextBtn" class="primary">Далее →</button>
+    </div>
+
+     <div class="progressDots" id="progressDots">
+      <span class="active"></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <a class="skipLink" href="game.html">Пропустить комикс</a>
+  </div>
+
+  <script>
+    (function () {
+      var frames = Array.prototype.slice.call(document.querySelectorAll('.frame'));
+      var dots = Array.prototype.slice.call(document.querySelectorAll('#progressDots span'));
+      var prevBtn = document.getElementById('prevBtn');
+      var nextBtn = document.getElementById('nextBtn');
+      var finishWrap = document.getElementById('finishWrap');
+      var frameNumber = document.getElementById('frameNumber');
+      var current = 0;
+      var total = frames.length;
+
+      function render() {
+        frames.forEach(function (f, i) {
+          f.classList.toggle('active', i === current);
+        });
+        dots.forEach(function (d, i) {
+          d.classList.toggle('active', i === current);
+        });
+        frameNumber.textContent = 'Кадр ' + (current + 1) + ' / ' + total;
+        prevBtn.disabled = current === 0;
+        if (current === total - 1) {
+          nextBtn.style.display = 'none';
+          finishWrap.style.display = 'inline-block';
+        } else {
+          nextBtn.style.display = 'inline-block';
+          finishWrap.style.display = 'none';
+        }
+      }
+
+      prevBtn.addEventListener('click', function () {
+        if (current > 0) {
+          current--;
+          render();
+        }
+      });
+
+      nextBtn.addEventListener('click', function () {
+        if (current < total - 1) {
+          current++;
+          render();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') {
+          if (current < total - 1) { current++; render(); }
+        } else if (e.key === 'ArrowLeft') {
+          if (current > 0) { current--; render(); }
+        } else if (e.key === 'Enter' && current === total - 1) {
+          window.location.href = 'game.html';
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

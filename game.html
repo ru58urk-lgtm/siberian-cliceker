@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Кликер</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="menu">
+     <a class="menuButton" href="index.html">← В главное меню</a>
+    <button id="shopBtn">Магазин</button>
+    <button id="achBtn">Достижения</button>
+    <button id="statsBtn">Статистика</button>
+    <button id="stockBtn">Акции</button>
+    <button id="exchangerBtn">Обменник</button>
+    <button id="prestigeBtn">Космическая пыль</button>
+    <button id="bonusBtn">Бонус</button>
+    <button id="casinoBtn" class="menuButton">Казино</button>
+    <button id="customBtn">Кастомизация</button>
+    <span id="totalClicksDisplay">Кликов: 0</span>
+    <span id="cpsDisplay">CPS: 0</span>
+    <span id="playTimeDisplay">В игре: 0м 0с</span>
+    <span id="prestigePointsDisplay" class="dustCounter">✦ Пыль: 0</span>
+    <span id="dollarsDisplay" class="dollarsCounter">$ 0</span>
+    <span id="locationDisplay">Локация: Пещера</span>
+  </div>
+
+  <div id="musicPanel" class="side-panel">
+    <div class="panelHeader">Музыка<button class="panelClose" data-close="musicPanel">×</button></div>
+    <select id="trackSelect">
+      <option value="slow">Медленный</option>
+      <option value="medium">Средний</option>
+      <option value="fast">Быстрый</option>
+    </select>
+    <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.5">
+    <button id="playPauseBtn">Играть</button>
+    <div class="toggleRow">
+      <span>Звуки кастомизации (молния и др.)</span>
+      <input type="checkbox" id="customSoundsToggle" checked>
+    </div>
+  </div>
+
+  <div id="customPanel" class="side-panel">
+    <div class="panelHeader">Кастомизация<button class="panelClose" data-close="customPanel">×</button></div>
+    <div class="customRow">
+      <label>Текст кнопки клика</label>
+      <input type="text" id="customTextInput" maxlength="40" placeholder="Кликни меня">
+      <div class="customHint">Пусто — текст по умолчанию.</div>
+    </div>
+    <div class="customRow">
+      <label>Цвет кнопки клика</label>
+      <input type="color" id="customColorInput" value="#2a2a2a">
+    </div>
+    <div class="customRow">
+      <label>Цвет текста интерфейса</label>
+      <input type="color" id="customTextColorInput" value="#e0e0e0">
+      <div class="customHint">Применяется к счётчику, подписям и заголовкам.</div>
+    </div>
+    <div class="customRow">
+      <label>Цветовая тема</label>
+      <select id="themeSelect">
+        <option value="dark">Тёмная</option>
+        <option value="light">Светлая</option>
+        <option value="mono">Чёрно-белая</option>
+        <option value="neon">Неон</option>
+        <option value="green">Зелёная (матрица)</option>
+        <option value="red">Красная (огонь)</option>
+        <option value="blue">Синяя (океан)</option>
+        <option value="gold">Золотая</option>
+        <option value="retro">Ретро</option>
+        <option value="cosmos">Космос</option>
+      </select>
+    </div>
+    <div class="customRow">
+      <label>Эффект при клике</label>
+      <select id="clickEffectSelect">
+        <option value="none">Без эффекта</option>
+        <option value="leaves">Листва</option>
+        <option value="lava">Лава</option>
+        <option value="water">Вода</option>
+        <option value="sparks">Искры</option>
+        <option value="snow">Снег</option>
+        <option value="stars">Звёзды</option>
+        <option value="pixels">Пиксели</option>
+        <option value="blood">Красные капли</option>
+        <option value="confetti">Конфетти</option>
+        <option value="smoke">Дым</option>
+        <option value="coins">Монетки</option>
+      </select>
+    </div>
+    <div class="customRow">
+      <label>Рамка за кнопкой</label>
+      <select id="frameStyleSelect">
+        <option value="none">Без рамки</option>
+        <option value="color">Цветная рамка</option>
+        <option value="leaves">Листва/лианы</option>
+        <option value="water">Вода</option>
+        <option value="lava">Лава</option>
+        <option value="sparks">Искры</option>
+        <option value="fire">Огонь</option>
+        <option value="electric">Молния</option>
+        <option value="bubbles">Пузыри</option>
+      </select>
+    </div>
+    <div class="customRow" id="frameColorRow">
+      <label>Цвет рамки</label>
+      <input type="color" id="frameColorInput" value="#ffd54f">
+      <div class="customHint">Применяется только для «Цветной рамки».</div>
+    </div>
+
+    <hr style="border-color: var(--border-soft); margin: 14px 0;">
+    <div style="font-size: 14px; color: var(--text-dim); margin-bottom: 6px;">Кастомизация шахтёров (за рубли)</div>
+    <div class="customRow">
+      <label>Цвет одежды (100 ₽)</label>
+      <input type="color" id="minerClothesInput" value="#3b6ea5">
+    </div>
+    <div class="customRow">
+      <label>Тип кирки (визуально)</label>
+      <select id="minerPickSelect">
+        <option value="wood">Деревянная (бесплатно)</option>
+        <option value="stone">Каменная (200 ₽)</option>
+        <option value="iron">Железная (500 ₽)</option>
+        <option value="gold">Золотая (1500 ₽)</option>
+        <option value="diamond">Алмазная (5000 ₽)</option>
+      </select>
+    </div>
+    <div class="customRow">
+      <label>Косметика</label>
+      <select id="minerCosmeticSelect">
+        <option value="none">Без косметики</option>
+        <option value="helmet">Каска (300 ₽)</option>
+        <option value="hat">Шляпа (600 ₽)</option>
+        <option value="cape">Плащ (1000 ₽)</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="exchangerPanel" class="side-panel">
+    <div class="panelHeader">Обменник<button class="panelClose" data-close="exchangerPanel">×</button></div>
+    <div class="exchangeRate" id="exchangeRate">1 $ = 95 ₽</div>
+    <div class="exchangeInfo">Долларов: <b id="dollarsInExchanger">0</b></div>
+    <div class="exchangeInfo">Рублей: <b id="rublesInExchanger">0</b></div>
+    <div class="exchangeButtons">
+      <button id="buyDollarsBtn" class="buy">Купить 1 $ за ₽</button>
+      <button id="sellDollarsBtn" class="sell">Продать 1 $ за ₽</button>
+      <button id="buyAllDollarsBtn" class="buy">Всё в доллары</button>
+      <button id="sellAllDollarsBtn" class="sell">Все доллары в рубли</button>
+    </div>
+    <div class="customHint">Курс зависит от акций: акции растут — рубль дороже (курс $ ↓), акции падают — рубль дешевле (курс $ ↑).</div>
+  </div>
+
+  <div id="casinoPanel" class="side-panel">
+  <div class="panelHeader">Казино<button class="panelClose" data-close="casinoPanel">×</button></div>
+
+  <div class="casinoStats">
+    <div>Выиграно: <b id="casinoWon">0 ₽</b></div>
+    <div>Проиграно: <b id="casinoLost">0 ₽</b></div>
+    <div>Выигрышей подряд: <b id="casinoStreak">0</b></div>
+  </div>
+
+  <div class="casinoTabs">
+    <button class="casinoTab active" data-casino-tab="roulette">Рулетка</button>
+    <button class="casinoTab" data-casino-tab="dice">Кости</button>
+    <button class="casinoTab" data-casino-tab="slots">Слоты</button>
+  </div>
+
+  <div class="casinoGame active" id="casinoRoulette">
+    <div class="casinoWheel" id="rouletteWheel">🎡</div>
+    <div class="casinoResult" id="rouletteResult"></div>
+    <div class="casinoBetRow">
+      <label>Ставка, ₽:</label>
+      <input type="number" id="rouletteBet" min="1" step="1" value="10">
+    </div>
+    <div class="casinoBetRow">
+      <button id="rouletteRed" class="casinoChoice red">Красное</button>
+      <button id="rouletteBlack" class="casinoChoice black">Чёрное</button>
+    </div>
+    <div class="casinoHint">Красное/чёрное: шанс 47%, выигрыш ×2. Лимит ставки: 25% от денег.</div>
+  </div>
+
+  <div class="casinoGame" id="casinoDice">
+    <div class="casinoDice" id="diceVisual">🎲 🎲</div>
+    <div class="casinoResult" id="diceResult"></div>
+    <div class="casinoBetRow">
+      <label>Ставка, ₽:</label>
+      <input type="number" id="diceBet" min="1" step="1" value="10">
+    </div>
+    <div class="casinoBetRow">
+      <button id="diceEven" class="casinoChoice">Чёт</button>
+      <button id="diceOdd" class="casinoChoice">Нечёт</button>
+      <button id="diceSeven" class="casinoChoice">Сумма 7 (×5)</button>
+    </div>
+    <div class="casinoHint">Чёт/нечёт: шанс 46%, выигрыш ×2. Сумма 7: шанс 16%, выигрыш ×5.</div>
+  </div>
+
+  <div class="casinoGame" id="casinoSlots">
+    <div class="casinoSlots" id="slotsVisual">🍒 🍒 🍒</div>
+    <div class="casinoResult" id="slotsResult"></div>
+    <div class="casinoBetRow">
+      <label>Ставка, ₽:</label>
+      <input type="number" id="slotsBet" min="1" step="1" value="10">
+    </div>
+    <div class="casinoBetRow">
+      <button id="slotsSpin" class="casinoChoice">Крутить</button>
+    </div>
+    <div class="casinoHint">Три семёрки ×10, три вишни ×5, три одинаковых ×3, две одинаковых ×1.5.</div>
+  </div>
+</div>
+  <div id="shopPanel" class="side-panel">
+    <div class="panelHeader">Магазин<button class="panelClose" data-close="shopPanel">×</button></div>
+    <div class="shopTabs" id="shopTabs">
+      <button class="shopTab active" data-tab="tabClick">Клик</button>
+      <button class="shopTab" data-tab="tabMiners">Шахтёры</button>
+      <button class="shopTab" data-tab="tabPassive">Пассивный доход</button>
+      <button class="shopTab" data-tab="tabPrestige">Косм. пыль</button>
+      <button class="shopTab" data-tab="tabStock">Биржа</button>
+      <button class="shopTab" data-tab="tabMines">Шахты</button>
+      <button class="shopTab" data-tab="tabDollars">Доллары</button>
+    </div>
+
+    <div class="buyModeBar" id="buyModeBar">
+      <button class="buyModeBtn active" data-buy-mode="1">×1</button>
+      <button class="buyModeBtn" data-buy-mode="10">×10</button>
+      <button class="buyModeBtn" data-buy-mode="100">×100</button>
+      <button class="buyModeBtn" data-buy-mode="max">Макс</button>
+    </div>
+
+    <div id="tabClick" class="shopTabContent active">
+      <button class="shopItem" id="buyClickUpgradeBtn">
+        <span id="clickUpTitle">Улучшение клика</span>
+        <span class="shopDesc" id="clickUpDesc">+1 к силе клика за уровень. Цена: {cost} ₽.</span>
+      </button>
+    </div>
+
+    <div id="tabMiners" class="shopTabContent">
+      <div class="minerCountLabel" id="minerCountLabel">Шахтёров: 0 / 5</div>
+      <button class="shopItem" id="buyMinerNormalBtn">
+        <span id="minerNormalTitle">Купить обычного шахтёра</span>
+        <span class="shopDesc" id="minerNormalDesc">Средняя скорость, средние очки. Цена: 150 ₽.</span>
+      </button>
+      <button class="shopItem" id="buyMinerFastBtn">
+        <span id="minerFastTitle">Купить быстрого шахтёра</span>
+        <span class="shopDesc" id="minerFastDesc">Бьёт часто, меньше очков за блок. Цена: 500 ₽.</span>
+      </button>
+      <button class="shopItem" id="buyMinerStrongBtn">
+        <span id="minerStrongTitle">Купить сильного шахтёра</span>
+        <span class="shopDesc" id="minerStrongDesc">Бьёт редко, много очков за блок. Цена: 1500 ₽.</span>
+      </button>
+      <button class="shopItem" id="buyMinerGoldBtn">
+        <span id="minerGoldTitle">Купить золотого шахтёра</span>
+        <span class="shopDesc" id="minerGoldDesc">Даёт бонус к очкам и шанс на золотой блок. Цена: 5000 ₽.</span>
+      </button>
+      <button class="shopItem" id="buyPickBtn">
+        <span id="pickTitle">Улучшить кирку</span>
+        <span class="shopDesc" id="pickDesc">Скорость добычи растёт. Цена: 200 ₽.</span>
+      </button>
+    </div>
+
+    <div id="tabPassive" class="shopTabContent">
+      <button class="shopItem" id="buyAutoBtn">
+        <span id="autoTitle">Автокликер</span>
+        <span class="shopDesc" id="autoDesc">+1 ₽ в секунду. Цена: 100 ₽.</span>
+      </button>
+      <button class="shopItem" id="buyBoosterBtn">
+        <span id="boosterTitle">Ускоритель</span>
+        <span class="shopDesc" id="boosterDesc">Умножает пассивный доход на 2. Цена: 500 ₽.</span>
+      </button>
+      <button class="shopItem" id="buyEnergyBtn">
+        <span id="energyTitle">Энергетик</span>
+        <span class="shopDesc" id="energyDesc">Буст ×3 на 30 секунд. Цена: 300 ₽.</span>
+      </button>
+      <button class="shopItem" id="buyGifBtn">
+        <span id="gifTitle">Гифка на экран</span>
+        <span class="shopDesc" id="gifDesc">Анимированная картинка на экране и +1 ₽ в секунду. Цена: 200 ₽.</span>
+      </button>
+    </div>
+
+    <div id="tabPrestige" class="shopTabContent">
+      <button class="shopItem" id="buyPrestigeClickBtn">
+        <span id="pClickTitle">Улучшение клика (пыль)</span>
+        <span class="shopDesc" id="pClickDesc">+1 к силе клика за уровень. Цена: {cost} ✦.</span>
+      </button>
+      <button class="shopItem" id="buyPrestigeStartBtn">
+        <span id="pStartTitle">Улучшение старта</span>
+        <span class="shopDesc" id="pStartDesc">Стартовый капитал +100 ₽ и скидка 5% на апгрейды за уровень. Цена: {cost} ✦.</span>
+      </button>
+      <button class="shopItem" id="buyPrestigeIncomeBtn">
+        <span id="pIncomeTitle">Множитель дохода</span>
+        <span class="shopDesc" id="pIncomeDesc">+10% к доходу шахтёров и пассивному доходу за уровень. Цена: {cost} ✦.</span>
+      </button>
+      <button class="shopItem" id="buyPrestigeCritBtn">
+        <span id="pCritTitle">Критический шанс</span>
+        <span class="shopDesc" id="pCritDesc">+2% к шансу крита за уровень. Цена: {cost} ✦.</span>
+      </button>
+      <button class="shopItem" id="buyPrestigeGoldBtn">
+        <span id="pGoldTitle">Золотая жила</span>
+        <span class="shopDesc" id="pGoldDesc">+10 очков к золотому блоку за уровень. Цена: {cost} ✦.</span>
+      </button>
+    </div>
+
+    <div id="tabStock" class="shopTabContent">
+      <button class="shopItem" id="buyStockBtn">
+        <span id="stockTitle">Биржа акций</span>
+        <span class="shopDesc" id="stockDesc">Открывает панель акций: покупай и продавай акции. Цена: 500 ₽.</span>
+      </button>
+    </div>
+
+    <div id="tabMines" class="shopTabContent">
+      <button class="shopItem" id="buyLocationDepthBtn">
+        <span id="locDepthTitle">Глубина</span>
+        <span class="shopDesc" id="locDepthDesc">Новые блоки: обсидиан. Цена: 10 000 ₽.</span>
+      </button>
+      <button class="shopItem" id="buyLocationMountainBtn">
+        <span id="locMountainTitle">Гора</span>
+        <span class="shopDesc" id="locMountainDesc">Новые блоки: обсидиан и железо. Цена: 50 000 ₽.</span>
+      </button>
+      <button class="shopItem" id="buyLocationVolcanoBtn">
+        <span id="locVolcanoTitle">Вулкан</span>
+        <span class="shopDesc" id="locVolcanoDesc">Новые блоки: магма, метеорит. Цена: 250 000 ₽.</span>
+      </button>
+      <button class="shopItem" id="buyLocationCoreBtn">
+        <span id="locCoreTitle">Ядро Земли</span>
+        <span class="shopDesc" id="locCoreDesc">Новые блоки: магма, обсидиан, метеорит. Цена: 1 000 000 ₽.</span>
+      </button>
+      <button class="shopItem" id="buyLocationSpaceBtn">
+        <span id="locSpaceTitle">Космос</span>
+        <span class="shopDesc" id="locSpaceDesc">Новые блоки: звёздная руда, тёмная материя. Цена: 5 000 000 ₽.</span>
+      </button>
+    </div>
+
+    <div id="tabDollars" class="shopTabContent">
+      <button class="shopItem" id="buyDollarClickBtn">
+        <span id="dClickTitle">Долларовый клик</span>
+        <span class="shopDesc" id="dClickDesc">+5 к силе клика за уровень. Цена: 1 $.</span>
+      </button>
+      <button class="shopItem" id="buyDollarMinerBtn">
+        <span id="dMinerTitle">Долларовый шахтёр</span>
+        <span class="shopDesc" id="dMinerDesc">+50% к очкам шахтёров за уровень. Цена: 2 $.</span>
+      </button>
+      <button class="shopItem" id="buyDollarIncomeBtn">
+        <span id="dIncomeTitle">Долларовый доход</span>
+        <span class="shopDesc" id="dIncomeDesc">+20% к пассивному доходу за уровень. Цена: 2 $.</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="achievementsPanel" class="side-panel"></div>
+  <div id="statsPanel" class="side-panel"></div>
+
+  <div id="stockPanel" class="side-panel">
+    <div class="panelHeader">Биржа акций<button class="panelClose" data-close="stockPanel">×</button></div>
+    <div class="stockPrice" id="stockPrice">100</div>
+    <div class="stockChange" id="stockChange"></div>
+    <div class="stockChart" id="stockChart"></div>
+    <div class="stockInfo">У вас акций: <b id="stocksOwned">0</b></div>
+    <div class="stockInfo">Средняя цена покупки: <b id="stockAvgPrice">0</b></div>
+    <div class="stockInfo">Стоимость портфеля: <b id="stockPortfolio">0</b></div>
+    <div class="stockInfo">Прибыль/убыток: <b id="stockProfit" class="stockProfit">0</b></div>
+    <div class="stockButtons">
+      <button id="stockBuyBtn" class="buy">Купить 1</button>
+      <button id="stockSellBtn" class="sell">Продать 1</button>
+      <button id="stockSellAllBtn" class="sell">Продать всё</button>
+    </div>
+    <div class="stockPercentButtons">
+      <button id="stockBuy25Btn" class="buy">Купить 25%</button>
+      <button id="stockBuy50Btn" class="buy">Купить 50%</button>
+      <button id="stockBuy100Btn" class="buy">Купить 100%</button>
+      <button id="stockSell25Btn" class="sell">Продать 25%</button>
+      <button id="stockSell50Btn" class="sell">Продать 50%</button>
+      <button id="stockSell100Btn" class="sell">Продать 100%</button>
+    </div>
+  </div>
+
+  <div id="prestigePanel">
+    <div id="prestigePanelInner">
+      <div class="panelHeader">Космическая пыль<button class="panelClose" data-close="prestigePanel">×</button></div>
+      <div class="prestigeInfo" id="prestigeInfo"></div>
+      <button id="prestigeDoBtn">Сделать престиж</button>
+      <div id="prestigeUpgrades"></div>
+    </div>
+  </div>
+
+  <div id="counter">0</div>
+  <div id="incomeDisplay">+0 ₽ в секунду</div>
+  <div id="boostDisplay"></div>
+  <div id="clickBtnWrap">
+    <div id="clickFrame"></div>
+    <button id="clickBtn">Кликни меня</button>
+  </div>
+  <button id="buyBtn">Купить x2 за 50 ₽</button>
+
+  <div class="bottomBuyModes" id="bottomBuyModes">
+    <button class="buyModeBtn active" data-buy-mode="1">×1</button>
+    <button class="buyModeBtn" data-buy-mode="10">×10</button>
+    <button class="buyModeBtn" data-buy-mode="100">×100</button>
+    <button class="buyModeBtn" data-buy-mode="max">Макс</button>
+  </div>
+
+  <div id="lightningLayer"></div>
+  <div id="particleLayer"></div>
+  <div id="minerArea"></div>
+  <div id="toastContainer"></div>
+
+  <div id="modalBackdrop">
+    <div id="modalBox">
+      <h3 id="modalTitle">Подтверждение</h3>
+      <div id="modalText"></div>
+      <div class="modalButtons">
+        <button id="modalYes" class="primary">Да</button>
+        <button id="modalNo">Нет</button>
+      </div>
+    </div>
+  </div>
+
+ <script src="achievements.js"></script>
+  <script src="script.js"></script>
+  <script src="finale.js"></script>
+  <script src="investments.js"></script>
+  <script src="events.js"></script>
+  <script src="custommusic.js"></script> 
+  <script src="bundles.js"></script>
+  <script src="mobile.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Авторы — Сибирский кликер</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg, #121212);
+      color: var(--text, #e0e0e0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #authorsWrap {
+      width: 100%;
+      max-width: 520px;
+      background: var(--panel, #1e1e1e);
+      border: 1px solid var(--border, #444);
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+      padding: 32px 28px 26px 28px;
+      text-align: center;
+    }
+    #authorsTitle {
+      font-size: 34px;
+      font-weight: bold;
+      color: var(--accent, #ffd54f);
+      margin: 6px 0 20px 0;
+    }
+    .authorItem {
+      font-size: 18px;
+      margin: 12px 0;
+    }
+    .authorName {
+      font-weight: bold;
+      color: var(--accent, #ffd54f);
+    }
+    .menuButton {
+      display: block;
+      width: 100%;
+      font-size: 18px;
+      padding: 14px 18px;
+      margin: 10px 0;
+      cursor: pointer;
+      background: var(--panel-alt, #2a2a2a);
+      color: var(--text, #e0e0e0);
+      border: 1px solid var(--border, #444);
+      border-radius: 8px;
+      text-decoration: none;
+      box-sizing: border-box;
+    }
+    .menuButton:hover {
+      background: var(--panel-hover, #3a3a3a);
+    }
+  </style>
+</head>
+<body>
+  <div id="authorsWrap">
+    <div id="authorsTitle">Авторы</div>
+    <div class="authorItem"><span class="authorName">DeepSeek</span> — нейросеть, помогавшая с кодом</div>
+    <div class="authorItem"><span class="authorName">ru58urk</span> — автор идеи, сюжета и разработки</div>
+    <a class="menuButton" href="index.html">← Назад в меню</a>
+  </div>
+</body>
+</html>

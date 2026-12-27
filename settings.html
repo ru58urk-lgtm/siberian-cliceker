@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Настройки — Сибирский кликер</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg, #121212);
+      color: var(--text, #e0e0e0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #settingsWrap {
+      width: 100%;
+      max-width: 560px;
+      background: var(--panel, #1e1e1e);
+      border: 1px solid var(--border, #444);
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+      padding: 26px 26px 22px 26px;
+    }
+    #settingsHeader {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-soft, #333);
+      padding-bottom: 14px;
+    }
+    #settingsHeader h1 {
+      margin: 0;
+      font-size: 26px;
+      color: var(--accent, #ffd54f);
+    }
+    #backLink {
+      font-size: 15px;
+      padding: 8px 14px;
+      cursor: pointer;
+      background: var(--panel-alt, #2a2a2a);
+      color: var(--text, #e0e0e0);
+      border: 1px solid var(--border, #444);
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    #backLink:hover {
+      background: var(--panel-hover, #3a3a3a);
+    }
+    .section {
+      margin-bottom: 22px;
+    }
+    .sectionTitle {
+      font-size: 17px;
+      font-weight: bold;
+      color: var(--accent, #ffd54f);
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      margin: 8px 0;
+      background: var(--panel-alt, #2a2a2a);
+      border: 1px solid var(--border, #444);
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    .row label {
+      color: var(--text, #e0e0e0);
+      text-align: left;
+    }
+    .row select,
+    .row input[type="range"] {
+      font-size: 15px;
+      padding: 4px 8px;
+      background: #252525;
+      color: var(--text, #e0e0e0);
+      border: 1px solid var(--border, #444);
+      border-radius: 4px;
+    }
+    .row input[type="range"] {
+      width: 150px;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 24px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #555;
+      transition: .2s;
+      border-radius: 24px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #e0e0e0;
+      transition: .2s;
+      border-radius: 50%;
+    }
+    .switch input:checked + .slider {
+      background-color: var(--success-border, #4caf50);
+    }
+    .switch input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+    .langSwitch {
+      display: flex;
+      gap: 4px;
+    }
+    .langBtn {
+      font-size: 14px;
+      padding: 5px 12px;
+      cursor: pointer;
+      background: var(--panel-alt, #2a2a2a);
+      color: var(--text, #e0e0e0);
+      border: 1px solid var(--border, #444);
+      border-radius: 4px;
+    }
+    .langBtn.active {
+      background: var(--success-bg, #2e5c2e);
+      border-color: var(--success-border, #4caf50);
+      color: var(--success-text, #e0ffe0);
+      font-weight: bold;
+    }
+    .dangerBtn {
+      display: block;
+      width: 100%;
+      font-size: 15px;
+      padding: 10px 14px;
+      margin: 8px 0;
+      cursor: pointer;
+      background: #4a1f1f;
+      color: #ffd0d0;
+      border: 1px solid #8b3a3a;
+      border-radius: 6px;
+    }
+    .dangerBtn:hover {
+      background: #6a2a2a;
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--text-muted, #a8a8a8);
+      margin: 4px 0 0 2px;
+      text-align: left;
+    }
+    .savedToast {
+      font-size: 13px;
+      color: var(--link-green, #7ee87e);
+      text-align: center;
+      height: 18px;
+      margin-top: 4px;
+      transition: opacity 0.3s ease;
+      opacity: 0;
+    }
+    .savedToast.show { opacity: 1; }
+    @media (max-width: 480px) {
+      .row { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .row input[type="range"] { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="settingsWrap">
+    <div id="settingsHeader">
+      <h1>Настройки</h1>
+      <a id="backLink" href="index.html">← Назад</a>
+    </div>
+
+    <div class="section">
+      <div class="sectionTitle">Музыка</div>
+      <div class="row">
+        <label for="musicToggle">Музыка в игре</label>
+        <label class="switch">
+          <input type="checkbox" id="musicToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row">
+        <label for="trackSelect">Трек</label>
+        <select id="trackSelect">
+          <option value="slow">Медленный</option>
+          <option value="medium">Средний</option>
+          <option value="fast">Быстрый</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="volumeSlider">Громкость</label>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.5">
+      </div>
+      <div id="musicPanel"></div>
+    </div><div id="bundlesPanel"></div>
+    <div class="section">
+      <div class="sectionTitle">Звук</div>
+      <div class="row">
+        <label for="soundToggle">Звуки игры</label>
+        <label class="switch">
+          <input type="checkbox" id="soundToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row">
+        <label for="customSoundsToggle">Звуки кастомизации (молния и др.)</label>
+        <label class="switch">
+          <input type="checkbox" id="customSoundsToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sectionTitle">Язык</div>
+      <div class="row">
+        <label>Язык интерфейса</label>
+        <div class="langSwitch">
+          <button class="langBtn" id="langRu" data-lang="ru">RU</button>
+          <button class="langBtn" id="langEn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="exportImportBlock" style="margin:16px 0;padding:12px;border:1px solid rgba(255,255,255,0.15);border-radius:8px;">
+    <h3 style="margin:0 0 8px 0;">Экспорт / импорт сохранения</h3>
+    <!-- содержимое блока генерируется exportimport.js -->
+</div>
+
+    <div class="section">
+      <div class="sectionTitle">Сброс</div>
+      <button class="dangerBtn" id="resetBtn">🔄 Сбросить прогресс</button>
+      <div class="hint">Достижения, престиж и кастомизация сохранятся.</div>
+      <button class="dangerBtn" id="hardResetBtn">🗑️ Полный сброс</button>
+      <div class="hint">Удалит все данные игры: прогресс, достижения, престиж, настройки.</div>
+    </div>
+
+    <div class="savedToast" id="savedToast">Настройки сохранены</div>
+  </div>
+  <script>
+    (function () {
+      var resetBtn = document.getElementById('resetBtn');
+      var hardResetBtn = document.getElementById('hardResetBtn');
+
+      // Ключи обычного прогресса
+      var REGULAR_KEYS = [
+        'clicks', 'clickPower', 'upgradeCost',
+        'autoClickerLevel', 'autoClickerCost',
+        'gifBought', 'boosterBought',
+        'pickaxeLevel', 'pickaxeCost',
+        'cartBought',
+        'totalClicks', 'totalEarned', 'blocksBroken', 'blocksInRow',
+        'miners',
+        'stockBought', 'stocksOwned', 'stockPrice', 'stockHistory', 'stockAvgPrice',
+        'purchasedLocations', 'currentLocation',
+        'dollars', 'exchangeRate',
+        'dollarClickLevel', 'dollarMinerLevel', 'dollarIncomeLevel',
+        'dollarClickCost', 'dollarMinerCost', 'dollarIncomeCost',
+        'playTime',
+        'boostEndTime', 'clickTimestamps'
+      ];
+
+      // Значения по умолчанию для обычного сброса
+      var REGULAR_DEFAULTS = {
+        clicks: '0',
+        clickPower: '1',
+        upgradeCost: '50',
+        autoClickerLevel: '0',
+        autoClickerCost: '100',
+        gifBought: 'false',
+        boosterBought: 'false',
+        pickaxeLevel: '1',
+        pickaxeCost: '200',
+        cartBought: 'false',
+        totalClicks: '0',
+        totalEarned: '0',
+        blocksBroken: '0',
+        blocksInRow: '0',
+        miners: '[]',
+        stockBought: 'false',
+        stocksOwned: '0',
+        stockPrice: '100',
+        stockHistory: '[100]',
+        stockAvgPrice: '0',
+        purchasedLocations: '["cave"]',
+        currentLocation: 'cave',
+        dollars: '0',
+        exchangeRate: '95',
+        dollarClickLevel: '0',
+        dollarMinerLevel: '0',
+        dollarIncomeLevel: '0',
+        dollarClickCost: '1',
+        dollarMinerCost: '2',
+        dollarIncomeCost: '2',
+        playTime: '0',
+        boostEndTime: '0',
+        clickTimestamps: '[]'
+      };
+
+      // ---- Обычный сброс ----
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          if (!confirm('Сбросить обычный прогресс? Достижения, престиж, кастомизация и настройки сохранятся.')) return;
+
+          // 1. Удаляем ключи обычного прогресса
+          REGULAR_KEYS.forEach(function (k) {
+            try { localStorage.removeItem(k); } catch (e) {}
+          });
+
+          // 2. Записываем значения по умолчанию, чтобы при перезагрузке
+          //    игра стартовала с чистого состояния
+          Object.keys(REGULAR_DEFAULTS).forEach(function (k) {
+            try { localStorage.setItem(k, REGULAR_DEFAULTS[k]); } catch (e) {}
+          });
+
+          // 3. Немедленно перезагружаем страницу — script.js перечитает
+          //    localStorage и обнулит все переменные состояния и таймеры.
+          window.location.reload();
+        });
+      }
+
+      // ---- Полный сброс ----
+      if (hardResetBtn) {
+        hardResetBtn.addEventListener('click', function () {
+          if (!confirm('ПОЛНЫЙ СБРОС! Будут удалены ВСЕ данные игры: прогресс, достижения, престиж, улучшения, кастомизация и настройки. Это действие необратимо. Продолжить?')) return;
+
+          try { localStorage.clear(); } catch (e) {}
+          window.location.reload();
+        });
+      }
+    })();
+  </script>
+  <script src="custommusic.js"></script>
+  <script src="bundles.js"></script>
+  <script src="exportimport.js"></script>
+  <script src="mobile.js"></script>
+  </body>
+</html>
